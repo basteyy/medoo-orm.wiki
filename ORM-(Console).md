@@ -1,8 +1,8 @@
-# ORM (Console Script)
+## ORM (Console Script)
 
 With `ORM` there comes a way to create your models interactive. The Script makes use of [Symfony console](https://github.com/symfony/console). 
 
-## Usage
+### Usage
 
 You find the bash file in the project folder. Run it by: 
 
