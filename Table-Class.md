@@ -1,0 +1,38 @@
+The Table Class represents a database table as an object. 
+
+## Table Class Methods
+
+A table class contains a few methods to work with entities or the abstracted table themself.
+
+
+## Table Class Properties
+
+In the following, you will find a list of all properties, which you can find inside a table class. 
+
+### (string) `$entity_class_name`
+
+The `$entity_class_name` will be used to hold the detected entity classname, in case its not the default `Entity Class`. You can use `$entity_class_name` to force the table class to take use of a specific entity class name, by setting it up in the table class file.
+
+Example:
+
+```php
+<?php declare(strict_types=1);
+/**
+ * TableClass created on 04.12.22 21:05:17 for table admin_action_logs on database db.
+ * TableClass was created by the ORM-Script. Make sure the output fit your needs.
+ *
+ * @see https://github.com/basteyy/medoo-orm/wiki/ORM-(Console)#created-files
+ */
+
+namespace App;
+
+use basteyy\MedooOrm\Interfaces\TableInterface;
+use basteyy\MedooOrm\Table;
+use App\Models\Entities\AdminActionLogEntity;
+
+class AdminActionsLogTable extends Table implements TableInterface
+{
+    /** Force the entity class to a specific name, which will not be found by computing **/
+    protected string $entity_class_name = AdminActionLogEntity::class;
+}
+```
