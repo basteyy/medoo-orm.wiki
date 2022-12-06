@@ -11,7 +11,7 @@ In the following, you will find a list of all properties, which you can find ins
 
 ### (array) `$join`
 
-With the array `$join` you can make the table join other tables. For that, you need the joinable class name and the identifier.
+With the array `$join` you can make the table join other tables. For that, you need the joinable class name and the identifier. Instead of the joinable class name (Table Class) you can use the name of the table in your database. Dont forget to add a property for the joined data into the entity. 
 
 Example:
 
@@ -22,20 +22,29 @@ namespace App;
 
 use basteyy\MedooOrm\Interfaces\TableInterface;
 use basteyy\MedooOrm\Table;
+use basteyy\MedooOrm\Entity;
 
 class BooksTable extends Table implements TableInterface
 {
-    protected string $id_column = 'id';
+    public string $id_column = 'id';
     protected array $join= [
         BooksAuthorTable::class => ["id" => "book_id" ]
     ];
 }
 
 
-class BooksAuthorTableextends Table implements TableInterface
+class BookEntity extends Entity implements TableInterface
 {
-    protected string $id_column = 'author_id';
+    public array $BooksAuthorTable;
 }
+
+class BooksAuthorTable extends Table implements TableInterface
+{
+    public string $table_name = 'authors';
+    public string $id_column = 'author_id';
+}
+
+
 ```
 
 ### (string) `$entity_class_name`
