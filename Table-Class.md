@@ -13,6 +13,8 @@ In the following, you will find a list of all properties, which you can find ins
 
 With the array `$join` you can make the table join other tables. For that, you need the joinable class name and the identifier. Instead of the joinable class name (Table Class) you can use the name of the table in your database. Dont forget to add a property for the joined data into the entity. 
 
+Be aware, that a join via `$join` is limited to your query. In case you request only one row, you will receive only one joined dataset as well.
+
 Example:
 
 ```php
