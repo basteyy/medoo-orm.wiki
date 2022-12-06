@@ -2,16 +2,45 @@ The Table Class represents a database table as an object.
 
 ## Table Class Methods
 
-A table class contains a few methods to work with entities or the abstracted table themself.
+A table class contains a few methods to work with entities or the abstracted table itself.
 
 
 ## Table Class Properties
 
 In the following, you will find a list of all properties, which you can find inside a table class. 
 
+### (array) `$join`
+
+With the array `$join` you can make the table join other tables. For that, you need the joinable class name and the identifier.
+
+Example:
+
+```php
+<?php declare(strict_types=1);
+
+namespace App;
+
+use basteyy\MedooOrm\Interfaces\TableInterface;
+use basteyy\MedooOrm\Table;
+
+class BooksTable extends Table implements TableInterface
+{
+    protected string $id_column = 'id';
+    protected array $join= [
+        BooksAuthorTable::class => ["id" => "book_id" ]
+    ];
+}
+
+
+class BooksAuthorTableextends Table implements TableInterface
+{
+    protected string $id_column = 'author_id';
+}
+```
+
 ### (string) `$entity_class_name`
 
-The `$entity_class_name` will be used to hold the detected entity classname, in case its not the default `Entity Class`. You can use `$entity_class_name` to force the table class to take use of a specific entity class name, by setting it up in the table class file.
+The `$entity_class_name` will be used to hold the detected entity classname, in case it's not the default `Entity Class`. You can use `$entity_class_name` to force the table class to take use of a specific entity class name, by setting it up in the table class file.
 
 Example:
 
