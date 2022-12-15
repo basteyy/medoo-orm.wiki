@@ -13,7 +13,7 @@ In the following, you will find a list of all properties, which you can find ins
 
 With the array `$join` you can make the table join other tables. For that, you need the joinable class name and the identifier. Instead of the joinable class name (Table Class) you can use the name of the table in your database. Dont forget to add a property for the joined data into the entity. 
 
-Be aware, that a join via `$join` is limited to your query. In case you request only one row, you will receive only one joined dataset as well.
+Be aware, that a join via `$join` is limited to your query. In case you request only one row, you will receive only one joined dataset as well. For a more featuring join method, see [relations](#relations).
 
 Example:
 
@@ -75,4 +75,15 @@ class AdminActionsLogTable extends Table implements TableInterface
     /** Force the entity class to a specific name, which will not be found by computing **/
     protected string $entity_class_name = AdminActionLogEntity::class;
 }
+```
+
+### (array) `$relations`
+
+With the relation array, you set up relations between table classes. This allows you to use inside the entity models multiple forms of joining. 
+
+#### Pseudocode
+
+```
+User joins many pets
+Pet joins one user
 ```
