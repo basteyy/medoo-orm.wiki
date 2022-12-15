@@ -87,3 +87,63 @@ With the relation array, you set up relations between table classes. This allows
 User joins many pets
 Pet joins one user
 ```
+
+#### Example
+
+Database structure
+```
+UsersTable
+UID | UserName 
+--
+1 | sebastian
+2 | peter
+
+PetsTable
+PID | OwnerID | PetName
+1 | 2 | Meow
+2 | 2 | foobar
+3 | 1 | Elephant
+```
+
+```php
+
+namespace App;
+
+use basteyy\MedooOrm\Interfaces\TableInterface;
+use basteyy\MedooOrm\Table;
+
+UsersTable extends Table implements TableInterface {
+    public array $relations = [
+        PetsTable::class => ['UID' => 'OwnerID']
+    ];
+}
+
+PetsTable extends Table implements TableInterface {
+    public array $relations = [
+        UsersTable::class => ['OwnerID' => 'UID']
+    ];
+}
+
+class UserEntity extends \basteyy\MedooOrm\Entity
+{
+    public array $PetsEntity; 
+}
+
+
+class PetEntity extends \basteyy\MedooOrm\Entity
+{
+    public UserEntity $owner; 
+}
+
+```
+
+`$PetsEntity` will hold an array of all entities, where the `UID` and `OwnerID` are the same. In the example, for peter: 
+```
+1 | 2 | Meow
+2 | 2 | foobar
+`` 
+
+`$owner` will hold only one entity, where the `UID` and `OwnerID` are the same. In the example, for Elephant:
+```
+1 | sebastian
+```
